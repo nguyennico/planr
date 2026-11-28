@@ -10,10 +10,32 @@
 
 ## About
 
-The R package **planr** is for **Supply Chain Management**.\
-The goal is to provide some **functions to perform quickly** some classic operations in the scope of **Demand and Supply Planning** or to **run the S&OP** (Sales & Operations Planning) **process**.
+**Supply chain planning in R—without brittle spreadsheets.**
 
-There are currently **7 groups** of functions :
+`planr` is a tidyverse-compatible toolkit for **Demand and Supply Planning and Sales & Operations Planning (S&OP)**. It replaces fragile, manual Excel formulas with fast, reproducible functions to project inventories, measure stock coverage, balance constrained supply, and generate Distribution Requirements Planning (DRP) replenishment schedules.
+
+Designed around tidy data frames and vectorized time buckets (weekly or monthly), `planr` lets you model a single SKU to verify calculation logic—or scale the exact same pipeline across thousands of items and multi-echelon networks.
+
+**What you can do with `planr`:**
+
+-   **Project Inventories & Coverage:** Calculate forward-looking stock levels, translate units into days/weeks of supply, and flag safety stock breaches or overstock risks (`light_proj_inv()`, `proj_inv()`, `inv_to_cov()`, `proj_cov()`).
+
+-   **Automate Replenishment (DRP):** Disaggregate monthly forecasts into weekly buckets and compute constrained or unconstrained order plans using safety stock targets, order frequencies, and minimum order quantities (`month_to_week()`, `month_to_weekx()`, `drp()`).
+
+-   **Model Multi-Echelon & Constrained Networks:** Propagate supply bottlenecks, allocate scarce inventory across customers or regions, and track in-transit goods (`const_dmd()`, `alloc_dmd()`, `proj_git()`).
+
+-   **Manage Short Shelf-Life (SSL) Risk:** Track batch age profiles against remaining shelf-life rules to spot expiry and write-off risks before they happen (`ssl()`).
+
+There are currently **4 Domains** of functions :
+
+| Domain | Core Question Answered | Key Functions |
+|:---|:---|:---|
+| 1\. Getting Started: Projected Stock & Coverage | How do I project stock, convert between units and days/weeks of supply, and flag min/max breaches? | `light_proj_inv()`, `proj_inv()`, `inv_to_cov()`, `proj_cov()` |
+| 2\. Replenishment & Bucket Granularity (DRP) | How do I turn monthly demand into weekly buckets and compute order schedules with MOQ, frequency, and safety stock? | `month_to_week()`, `month_to_weekx()`, `drp()` |
+| 3\. Multi-Echelon & Constrained Supply | How do stock limits and allocations propagate from an upstream supplier or DC to a downstream entity? | `const_dmd()`, `alloc_dmd()`, `proj_git()` |
+| 4\. Perishable & Short Shelf-Life Stock | How do shelf-life limits and opening stock age profiles create expiry or blocked stock risks? | `ssl()`, `proj_inv()`, `drp()` |
+
+In details:
 
 -   **Calculation of projected inventories & coverages :**
 
